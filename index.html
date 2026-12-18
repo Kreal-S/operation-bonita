@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operation Bonita | Classified</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at top, #48216f 0%, #1b1035 45%, #090611 100%);
+    color: #f4eaff;
+    font-family: Georgia, serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    text-align: center;
+    padding: 25px;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(2px 2px at 20% 30%, white 70%, transparent),
+        radial-gradient(2px 2px at 70% 20%, #d9b5ff 70%, transparent),
+        radial-gradient(2px 2px at 40% 80%, white 70%, transparent),
+        radial-gradient(1px 1px at 85% 65%, white 70%, transparent);
+    background-size: 180px 180px;
+    opacity: .65;
+    animation: stars 15s linear infinite;
+}
+
+@keyframes stars {
+    from { transform: translateY(0); }
+    to { transform: translateY(-180px); }
+}
+
+.container {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    padding: 35px 23px;
+    border: 1px solid #9d70c9;
+    border-radius: 22px;
+    background: rgba(25, 13, 43, .85);
+    box-shadow: 0 0 40px #8b45bd35;
+}
+
+.label {
+    color: #c69bf2;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 28px;
+}
+
+h1 {
+    font-size: clamp(28px, 8vw, 39px);
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+    text-shadow: 0 0 20px #c38aff;
+}
+
+.subtitle {
+    color: #cdb7e5;
+    font-size: 14px;
+    margin-bottom: 30px;
+    line-height: 1.7;
+}
+
+.divider {
+    width: 70%;
+    height: 1px;
+    background: #8d62b4;
+    margin: 25px auto;
+}
+
+.warning {
+    color: #d7b5ff;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.message {
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #d1a7ff;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #7542a5, #48216f);
+    color: white;
+    font-size: 13px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 20px #a35bdb55;
+}
+
+button:active {
+    transform: scale(.97);
+}
+
+.footer {
+    color: #9274ae;
+    font-size: 11px;
+    margin-top: 28px;
+}
+
+#nextScreen {
+    display: none;
+}
+
+.heart {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<main class="container" id="welcome">
+
+    <div class="label">CLASSIFIED TRANSMISSION // 001</div>
+
+    <div class="heart">💜</div>
+
+    <h1>OPERATION BONITA</h1>
+
+    <p class="subtitle">
+        A highly confidential mission has been assigned.
+        <br>
+        Subject identification required.
+    </p>
+
+    <div class="divider"></div>
+
+    <p class="warning">SUBJECT: VALANCE</p>
+
+    <p class="message">
+        Attention, Stinky Winky.
+        <br><br>
+        Your girlfriend has an important announcement.
+        <br>
+        And no, you are not allowed to argue.
+    </p>
+
+    <button onclick="startMission()">
+        START MISSION ✦
+    </button>
+
+    <div class="footer">
+        PROPERTY OF THE POOPO PRINCESS
+    </div>
+
+</main>
+
+<main class="container" id="nextScreen">
+
+    <div class="label">ACCESS GRANTED // 002</div>
+
+    <div class="heart">✨</div>
+
+    <h1>WELCOME, VALANCE.</h1>
+
+    <div class="divider"></div>
+
+    <p class="message">
+        Bonsoirrrrr bebebe! 💜
+        <br><br>
+        Your Bonita Protocol is officially activated.
+        <br><br>
+        You have no idea what your girlfriend has prepared for you.
+    </p>
+
+    <p class="warning">MISSION STATUS: INITIATED</p>
+
+    <div class="footer">
+        YOUR POOPO PRINCESS LOVES YOU.
+    </div>
+
+</main>
+
+<script>
+function startMission() {
+    document.getElementById("welcome").style.display = "none";
+    document.getElementById("nextScreen").style.display = "block";
+}
+</script>
+
+</body>
+</html>
