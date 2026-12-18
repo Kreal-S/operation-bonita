@@ -578,6 +578,7 @@ const voice = document.getElementById("voiceIntro");
 
 let missionStarted = false;
 let fadeTimer = null;
+let transitionTimer = null;
 
 async function startMission() {
 
@@ -592,6 +593,7 @@ async function startMission() {
   button.textContent = "TRANSMISSION STARTING...";
   status.style.display = "block";
 
+  // Completely mute music during voice recording
   music.volume = 0;
   voice.volume = 1;
 
@@ -605,70 +607,68 @@ async function startMission() {
 
     button.textContent = "TRANSMISSION IN PROGRESS...";
 
-    // Hozier: maximum 1% volume
-    let volume = 0;
-
-    fadeTimer = setInterval(() => {
-
-      volume += 0.0005;
-      music.volume = Math.min(volume, 0.01);
-
-      if (volume >= 0.01) {
-        clearInterval(fadeTimer);
-        fadeTimer = null;
-      }
-
-    }, 100);
-
   } catch (error) {
 
     music.pause();
     voice.pause();
-
-    if (fadeTimer) {
-      clearInterval(fadeTimer);
-      fadeTimer = null;
-    }
 
     missionStarted = false;
     button.disabled = false;
     button.textContent = "START MISSION ✧";
 
     status.textContent =
-      "AUDIO COULD NOT START. PLEASE TAP START MISSION AGAIN.";
+      "AUDIO ERROR. PLEASE TRY AGAIN.";
 
     console.error("Audio playback error:", error);
   }
 }
 
 
-/* VOICE RECORDING FINISHED */
+/* AFTER VOICE RECORDING FINISHES */
 
 voice.addEventListener("ended", () => {
 
-  if (fadeTimer) {
-    clearInterval(fadeTimer);
-    fadeTimer = null;
-  }
+  // Bring music back at 5% volume
+  music.volume = 0;
 
-  let volume = music.volume;
+  let volume = 0;
 
   fadeTimer = setInterval(() => {
 
-    volume -= 0.001;
-    music.volume = Math.max(volume, 0);
+    volume += 0.005;
+    music.volume = Math.min(volume, 0.05);
 
-    if (volume <= 0) {
+    if (volume >= 0.05) {
 
       clearInterval(fadeTimer);
       fadeTimer = null;
 
-      music.pause();
+      // Let the music play softly for 2.5 seconds
+      transitionTimer = setTimeout(() => {
 
-      document.getElementById("welcome").style.display = "none";
-      document.getElementById("nextScreen").style.display = "block";
+        fadeTimer = setInterval(() => {
 
-      window.scrollTo(0, 0);
+          volume -= 0.005;
+          music.volume = Math.max(volume, 0);
+
+          if (volume <= 0) {
+
+            clearInterval(fadeTimer);
+            fadeTimer = null;
+
+            music.pause();
+
+            // Reveal welcome screen
+            document.getElementById("welcome").style.display = "none";
+            document.getElementById("nextScreen").style.display = "block";
+
+            window.scrollTo(0, 0);
+          }
+
+        }, 100);
+
+      }, 2500);
+
     }
 
   }, 100);
