@@ -571,14 +571,11 @@ button:disabled {
 
 <script>
 
-/* MISSION TRANSITION AND AUDIO */
+/* MISSION TRANSITION AND VOICE AUDIO */
 
-const music = document.getElementById("backgroundMusic");
 const voice = document.getElementById("voiceIntro");
 
 let missionStarted = false;
-let fadeTimer = null;
-let transitionTimer = null;
 
 async function startMission() {
 
@@ -593,23 +590,17 @@ async function startMission() {
   button.textContent = "TRANSMISSION STARTING...";
   status.style.display = "block";
 
-  // Completely mute music during voice recording
-  music.volume = 0;
   voice.volume = 1;
-
-  music.currentTime = 0;
   voice.currentTime = 0;
 
   try {
 
-    await music.play();
     await voice.play();
 
     button.textContent = "TRANSMISSION IN PROGRESS...";
 
   } catch (error) {
 
-    music.pause();
     voice.pause();
 
     missionStarted = false;
@@ -628,50 +619,11 @@ async function startMission() {
 
 voice.addEventListener("ended", () => {
 
-  // Bring music back at 5% volume
-  music.volume = 0;
+  // Reveal welcome screen
+  document.getElementById("welcome").style.display = "none";
+  document.getElementById("nextScreen").style.display = "block";
 
-  let volume = 0;
-
-  fadeTimer = setInterval(() => {
-
-    volume += 0.005;
-    music.volume = Math.min(volume, 0.05);
-
-    if (volume >= 0.05) {
-
-      clearInterval(fadeTimer);
-      fadeTimer = null;
-
-      // Let the music play softly for 2.5 seconds
-      transitionTimer = setTimeout(() => {
-
-        fadeTimer = setInterval(() => {
-
-          volume -= 0.005;
-          music.volume = Math.max(volume, 0);
-
-          if (volume <= 0) {
-
-            clearInterval(fadeTimer);
-            fadeTimer = null;
-
-            music.pause();
-
-            // Reveal welcome screen
-            document.getElementById("welcome").style.display = "none";
-            document.getElementById("nextScreen").style.display = "block";
-
-            window.scrollTo(0, 0);
-          }
-
-        }, 100);
-
-      }, 2500);
-
-    }
-
-  }, 100);
+  window.scrollTo(0, 0);
 
 });
 
