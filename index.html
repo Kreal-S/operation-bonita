@@ -4,206 +4,594 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Operation Bonita | Classified</title>
+
+<title>Operation Bonita | Valance</title>
 
 <style>
+:root {
+  --blue: #C5E4F7;
+  --cream: #FFFAF1;
+  --gold: #C9A45F;
+  --lavender: #D8C5F1;
+  --pink: #F2D9E8;
+  --ink: #514466;
+  --darkgold: #94703D;
+}
+
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-    min-height: 100vh;
-    background:
-        radial-gradient(ellipse at top, #48216f 0%, #1b1035 45%, #090611 100%);
-    color: #f4eaff;
-    font-family: Georgia, serif;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow-x: hidden;
-    text-align: center;
-    padding: 25px;
+  min-height: 100vh;
+  padding: 30px 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  font-family: Georgia, serif;
+  color: var(--ink);
+
+  background:
+    radial-gradient(ellipse at 15% 10%, #E9DFF9, transparent 38%),
+    radial-gradient(ellipse at 85% 85%, #C2E3F6, transparent 42%),
+    linear-gradient(145deg, #FFFAF1, #EAF5FC);
 }
 
-.stars {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    background-image:
-        radial-gradient(2px 2px at 20% 30%, white 70%, transparent),
-        radial-gradient(2px 2px at 70% 20%, #d9b5ff 70%, transparent),
-        radial-gradient(2px 2px at 40% 80%, white 70%, transparent),
-        radial-gradient(1px 1px at 85% 65%, white 70%, transparent);
-    background-size: 180px 180px;
-    opacity: .65;
-    animation: stars 15s linear infinite;
+/* FLOATING GLITTER */
+
+#sparkles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
 }
 
-@keyframes stars {
-    from { transform: translateY(0); }
-    to { transform: translateY(-180px); }
+.sparkle {
+  position: absolute;
+  color: #C49B50;
+  animation: twinkle 3s infinite ease-in-out;
+  opacity: .65;
 }
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: .2;
+    transform: scale(.7) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.3) rotate(45deg);
+  }
+}
+
+/* MAIN CARD */
 
 .container {
-    position: relative;
-    width: 100%;
-    max-width: 480px;
-    padding: 35px 23px;
-    border: 1px solid #9d70c9;
-    border-radius: 22px;
-    background: rgba(25, 13, 43, .85);
-    box-shadow: 0 0 40px #8b45bd35;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 480px;
+  padding: 38px 24px;
+  text-align: center;
+  border: 2px solid transparent;
+  border-radius: 25px;
+
+  background:
+    linear-gradient(145deg, #FFFEFA, #FFF5EB) padding-box,
+    linear-gradient(
+      125deg,
+      #A77C38,
+      #F9E8B6,
+      #C39A4F,
+      #FFF0BF,
+      #A77C38
+    ) border-box;
+
+  box-shadow:
+    0 12px 45px #8E80A333,
+    0 0 30px #D8C5F166;
+
+  animation: appear 1s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* DECORATIONS */
+
+.top-decoration {
+  color: var(--gold);
+  font-size: 19px;
+  letter-spacing: 9px;
+  margin-bottom: 20px;
 }
 
 .label {
-    color: #c69bf2;
-    font-size: 11px;
-    letter-spacing: 4px;
-    margin-bottom: 28px;
+  color: #9D7A43;
+  font-size: 10px;
+  letter-spacing: 3px;
+  line-height: 1.8;
+  margin-bottom: 25px;
 }
 
+/* CUSTOM ROYAL TIARA */
+
+.crown {
+  display: block;
+  width: 105px;
+  height: 90px;
+  margin: 0 auto 18px;
+
+  filter: drop-shadow(0 4px 7px #C49B5066);
+
+  animation: crownGlow 3s ease-in-out infinite;
+}
+
+@keyframes crownGlow {
+  0%, 100% {
+    filter: drop-shadow(0 3px 5px #D9B76C55);
+  }
+  50% {
+    filter: drop-shadow(0 4px 14px #D9B76CAA);
+  }
+}
+
+/* HEADINGS */
+
 h1 {
-    font-size: clamp(28px, 8vw, 39px);
-    letter-spacing: 2px;
-    margin-bottom: 12px;
-    text-shadow: 0 0 20px #c38aff;
+  font-size: clamp(30px, 8vw, 40px);
+  line-height: 1.2;
+  letter-spacing: 2px;
+  color: #75618D;
+  text-shadow: 0 2px 12px #D8C5F1;
+  margin-bottom: 18px;
 }
 
 .subtitle {
-    color: #cdb7e5;
-    font-size: 14px;
-    margin-bottom: 30px;
-    line-height: 1.7;
+  color: #71839A;
+  font-size: 15px;
+  line-height: 1.9;
 }
+
+/* GOLD DIVIDER */
 
 .divider {
-    width: 70%;
-    height: 1px;
-    background: #8d62b4;
-    margin: 25px auto;
+  width: 85%;
+  height: 1.5px;
+  margin: 27px auto;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #A77C38,
+    #FFF0BD,
+    #C49B50,
+    #FFF0BD,
+    #A77C38,
+    transparent
+  );
 }
 
+/* TEXT */
+
 .warning {
-    color: #d7b5ff;
-    font-size: 12px;
-    letter-spacing: 2px;
-    margin-bottom: 15px;
+  color: #9B7944;
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 21px;
 }
 
 .message {
-    font-size: 16px;
-    line-height: 1.8;
-    margin-bottom: 25px;
+  color: #5B526D;
+  font-size: 16px;
+  line-height: 1.9;
+  margin-bottom: 28px;
 }
 
+.signature {
+  color: #9275A8;
+  font-style: italic;
+  font-size: 17px;
+  line-height: 1.8;
+  margin-top: 25px;
+}
+
+/* BUTTON */
+
 button {
-    width: 100%;
-    padding: 16px;
-    border: 1px solid #d1a7ff;
-    border-radius: 12px;
-    background: linear-gradient(135deg, #7542a5, #48216f);
-    color: white;
-    font-size: 13px;
-    letter-spacing: 2px;
-    font-weight: bold;
-    cursor: pointer;
-    box-shadow: 0 0 20px #a35bdb55;
+  width: 100%;
+  padding: 17px 12px;
+
+  border: 1.5px solid #C49B50;
+  border-radius: 15px;
+
+  background: linear-gradient(
+    120deg,
+    #C3E3F7,
+    #E1D0F5,
+    #F7DFEB,
+    #FFF0C9
+  );
+
+  color: #645078;
+  font-family: Georgia, serif;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 5px 20px #C4A5CF55,
+    inset 0 1px 3px #FFFFFF;
+
+  transition: .3s;
 }
 
 button:active {
-    transform: scale(.97);
+  transform: scale(.96);
 }
+
+button:hover {
+  box-shadow: 0 0 25px #D9B76C88;
+}
+
+/* FOOTER */
 
 .footer {
-    color: #9274ae;
-    font-size: 11px;
-    margin-top: 28px;
+  color: #A18B72;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  line-height: 1.8;
+  margin-top: 28px;
 }
+
+.bottom-decoration {
+  margin-top: 24px;
+  color: #B89ACD;
+  font-size: 19px;
+  letter-spacing: 8px;
+}
+
+/* SECOND SCREEN */
 
 #nextScreen {
-    display: none;
+  display: none;
 }
 
-.heart {
-    font-size: 35px;
-    margin-bottom: 20px;
+/* MOBILE */
+
+@media(max-width: 380px) {
+  .container {
+    padding: 30px 18px;
+  }
+
+  .message {
+    font-size: 15px;
+  }
+
+  .crown {
+    width: 90px;
+    height: 78px;
+  }
 }
+
 </style>
 </head>
 
 <body>
 
-<div class="stars"></div>
+<div id="sparkles"></div>
+
+<!-- FIRST SCREEN -->
 
 <main class="container" id="welcome">
 
-    <div class="label">CLASSIFIED TRANSMISSION // 001</div>
+  <div class="top-decoration">
+    ✧ ♡ ✧
+  </div>
 
-    <div class="heart">💜</div>
+  <div class="label">
+    CLASSIFIED TRANSMISSION // 001
+  </div>
 
-    <h1>OPERATION BONITA</h1>
+  <!-- LUXURY GOLD TIARA -->
 
-    <p class="subtitle">
-        A highly confidential mission has been assigned.
-        <br>
-        Subject identification required.
-    </p>
+  <div class="crown">
+    <svg viewBox="0 0 140 115"
+         width="100%"
+         height="100%"
+         xmlns="http://www.w3.org/2000/svg">
 
-    <div class="divider"></div>
+      <defs>
+        <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFF2C9"/>
+          <stop offset="25%" stop-color="#C49A50"/>
+          <stop offset="48%" stop-color="#FFE9A8"/>
+          <stop offset="75%" stop-color="#B48A43"/>
+          <stop offset="100%" stop-color="#F8E5B2"/>
+        </linearGradient>
 
-    <p class="warning">SUBJECT: VALANCE</p>
+        <linearGradient id="purpleGem" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#F4E9FF"/>
+          <stop offset="50%" stop-color="#C4A3E8"/>
+          <stop offset="100%" stop-color="#8060A8"/>
+        </linearGradient>
 
-    <p class="message">
-        Attention, Stinky Winky.
-        <br><br>
-        Your girlfriend has an important announcement.
-        <br>
-        And no, you are not allowed to argue.
-    </p>
+        <linearGradient id="goldBand" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFF1BF"/>
+          <stop offset="45%" stop-color="#C39A4D"/>
+          <stop offset="100%" stop-color="#987039"/>
+        </linearGradient>
+      </defs>
 
-    <button onclick="startMission()">
-        START MISSION ✦
-    </button>
+      <!-- TIARA STRUCTURE -->
 
-    <div class="footer">
-        PROPERTY OF THE POOPO PRINCESS
-    </div>
+      <path
+        d="M17 76 L8 30 L38 52 L70 8 L102 52 L132 30 L123 76 Z"
+        fill="url(#gold)"
+        stroke="#A77C38"
+        stroke-width="2"
+        stroke-linejoin="round"/>
+
+      <!-- INNER FILIGREE -->
+
+      <path
+        d="M19 69 Q40 42 70 15 Q100 42 121 69"
+        fill="none"
+        stroke="#FFF3CC"
+        stroke-width="2"/>
+
+      <path
+        d="M38 52 Q50 68 70 70 Q90 68 102 52"
+        fill="none"
+        stroke="#A77C38"
+        stroke-width="1.5"/>
+
+      <!-- SIDE ORNAMENTS -->
+
+      <path
+        d="M20 55 Q29 37 38 52 Q29 66 20 55"
+        fill="none"
+        stroke="#FFF0C4"
+        stroke-width="1.5"/>
+
+      <path
+        d="M120 55 Q111 37 102 52 Q111 66 120 55"
+        fill="none"
+        stroke="#FFF0C4"
+        stroke-width="1.5"/>
+
+      <!-- TIARA BASE -->
+
+      <path
+        d="M17 76 Q70 89 123 76 L119 91 Q70 105 21 91 Z"
+        fill="url(#goldBand)"
+        stroke="#A77C38"
+        stroke-width="2"/>
+
+      <path
+        d="M25 80 Q70 94 115 80"
+        fill="none"
+        stroke="#FFF3CC"
+        stroke-width="2"/>
+
+      <!-- CENTRAL GEM -->
+
+      <path
+        d="M70 57 L81 69 L70 83 L59 69 Z"
+        fill="url(#purpleGem)"
+        stroke="#A77C38"
+        stroke-width="2"/>
+
+      <path
+        d="M70 59 L70 81 M59 69 L81 69"
+        stroke="#F8ECFF"
+        stroke-width="1.2"
+        fill="none"/>
+
+      <!-- SIDE GEMS -->
+
+      <circle cx="38" cy="52" r="5"
+        fill="url(#purpleGem)" stroke="#A77C38"/>
+
+      <circle cx="102" cy="52" r="5"
+        fill="url(#purpleGem)" stroke="#A77C38"/>
+
+      <circle cx="70" cy="9" r="5"
+        fill="url(#purpleGem)" stroke="#A77C38"/>
+
+      <!-- GOLD DETAILS -->
+
+      <circle cx="8" cy="30" r="2.5" fill="#FFF0BD"/>
+      <circle cx="132" cy="30" r="2.5" fill="#FFF0BD"/>
+
+      <path d="M70 1 L73 7 L70 13 L67 7 Z"
+        fill="#F8E7B2"/>
+
+    </svg>
+  </div>
+
+  <h1>OPERATION<br>BONITA</h1>
+
+  <p class="subtitle">
+    A highly confidential mission has been assigned.
+    <br>
+    Subject identification required.
+  </p>
+
+  <div class="divider"></div>
+
+  <p class="warning">SUBJECT: VALANCE</p>
+
+  <p class="message">
+    Attention, Stinky Winky.
+    <br><br>
+    Your girlfriend has an important announcement.
+    <br><br>
+    And no, you are not allowed to argue.
+  </p>
+
+  <button onclick="startMission()">
+    START MISSION ✧
+  </button>
+
+  <div class="footer">
+    PROPERTY OF THE POOPY PRINCESS
+  </div>
+
+  <div class="bottom-decoration">
+    ✧ ♡ ✧ ♡ ✧
+  </div>
 
 </main>
 
+<!-- SECOND SCREEN -->
+
 <main class="container" id="nextScreen">
 
-    <div class="label">ACCESS GRANTED // 002</div>
+  <div class="top-decoration">
+    ✧ ♡ ✧
+  </div>
 
-    <div class="heart">✨</div>
+  <div class="label">
+    ACCESS GRANTED // 002
+  </div>
 
-    <h1>WELCOME, VALANCE.</h1>
+  <div class="crown">
+    <svg viewBox="0 0 140 115"
+         width="100%"
+         height="100%"
+         xmlns="http://www.w3.org/2000/svg">
 
-    <div class="divider"></div>
+      <defs>
+        <linearGradient id="gold2" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFF2C9"/>
+          <stop offset="25%" stop-color="#C49A50"/>
+          <stop offset="48%" stop-color="#FFE9A8"/>
+          <stop offset="75%" stop-color="#B48A43"/>
+          <stop offset="100%" stop-color="#F8E5B2"/>
+        </linearGradient>
 
-    <p class="message">
-        Bonsoirrrrr bebebe! 💜
-        <br><br>
-        Your Bonita Protocol is officially activated.
-        <br><br>
-        You have no idea what your girlfriend has prepared for you.
-    </p>
+        <linearGradient id="purpleGem2" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#F4E9FF"/>
+          <stop offset="50%" stop-color="#C4A3E8"/>
+          <stop offset="100%" stop-color="#8060A8"/>
+        </linearGradient>
+      </defs>
 
-    <p class="warning">MISSION STATUS: INITIATED</p>
+      <path
+        d="M17 76 L8 30 L38 52 L70 8 L102 52 L132 30 L123 76 Z"
+        fill="url(#gold2)"
+        stroke="#A77C38"
+        stroke-width="2"
+        stroke-linejoin="round"/>
 
-    <div class="footer">
-        YOUR POOPO PRINCESS LOVES YOU.
-    </div>
+      <path
+        d="M19 69 Q40 42 70 15 Q100 42 121 69"
+        fill="none"
+        stroke="#FFF3CC"
+        stroke-width="2"/>
+
+      <path
+        d="M17 76 Q70 89 123 76 L119 91 Q70 105 21 91 Z"
+        fill="url(#gold2)"
+        stroke="#A77C38"
+        stroke-width="2"/>
+
+      <path
+        d="M70 57 L81 69 L70 83 L59 69 Z"
+        fill="url(#purpleGem2)"
+        stroke="#A77C38"
+        stroke-width="2"/>
+
+      <circle cx="38" cy="52" r="5"
+        fill="url(#purpleGem2)" stroke="#A77C38"/>
+
+      <circle cx="102" cy="52" r="5"
+        fill="url(#purpleGem2)" stroke="#A77C38"/>
+
+      <circle cx="70" cy="9" r="5"
+        fill="url(#purpleGem2)" stroke="#A77C38"/>
+
+    </svg>
+  </div>
+
+  <h1>WELCOME,<br>VALANCE.</h1>
+
+  <div class="divider"></div>
+
+  <p class="message">
+    Bonsoirrrrr bebebe!
+    <br><br>
+    Your Bonita Protocol is officially activated.
+    <br><br>
+    You have no idea what your girlfriend has prepared for you.
+  </p>
+
+  <p class="warning">
+    MISSION STATUS: INITIATED
+  </p>
+
+  <div class="signature">
+    Your Poopy Princess loves you.
+  </div>
+
+  <div class="bottom-decoration">
+    ✧ ♡ ✧ ♡ ✧
+  </div>
+
+  <div class="footer">
+    END OF TRANSMISSION
+  </div>
 
 </main>
 
 <script>
+
+/* MISSION TRANSITION */
+
 function startMission() {
-    document.getElementById("welcome").style.display = "none";
-    document.getElementById("nextScreen").style.display = "block";
+  document.getElementById("welcome").style.display = "none";
+  document.getElementById("nextScreen").style.display = "block";
+
+  window.scrollTo(0, 0);
 }
+
+/* FLOATING GOLD SPARKLES */
+
+const sparkleArea = document.getElementById("sparkles");
+
+for (let i = 0; i < 45; i++) {
+
+  const star = document.createElement("span");
+
+  star.className = "sparkle";
+  star.textContent = i % 3 === 0 ? "✧" : "✦";
+
+  star.style.left = Math.random() * 100 + "%";
+  star.style.top = Math.random() * 100 + "%";
+
+  star.style.animationDelay = Math.random() * 4 + "s";
+
+  star.style.fontSize =
+    (8 + Math.random() * 12) + "px";
+
+  sparkleArea.appendChild(star);
+}
+
 </script>
 
 </body>
