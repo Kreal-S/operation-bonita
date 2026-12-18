@@ -610,13 +610,19 @@ async function startMission() {
 
     button.textContent = "TRANSMISSION IN PROGRESS...";
 
-    // Gradually raise the background music to 18%
-    let volume = 0;
+   // Gradually raise the background music to just 4%
+let volume = 0;
 
-    fadeTimer = setInterval(() => {
+fadeTimer = setInterval(() => {
 
-      volume += 0.01;
-      music.volume = Math.min(volume, 0.18);
+  volume += 0.002;
+  music.volume = Math.min(volume, 0.04); // Gradually raise the background music to just 4%
+let volume = 0;
+
+fadeTimer = setInterval(() => {
+
+  volume += 0.002;
+  music.volume = Math.min(volume, 0.04);
 
       if (volume >= 0.18) {
         clearInterval(fadeTimer);
