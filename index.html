@@ -206,7 +206,7 @@ button:disabled { opacity:.7; cursor:wait; }
   line-height:1.8;
 }
 
-/* NEW EXPERIENCE SECTIONS */
+/* EXPERIENCE SECTIONS */
 
 #dashboard { width:100%; max-width:480px; }
 
@@ -246,7 +246,6 @@ button:disabled { opacity:.7; cursor:wait; }
 }
 
 .music-player p { margin-bottom:10px; }
-
 .music-player button { margin-top:5px; }
 
 .archive-photo {
@@ -359,6 +358,8 @@ button:disabled { opacity:.7; cursor:wait; }
 
 <div id="sparkles"></div>
 
+<!-- AUDIO FILES -->
+
 <audio id="voiceIntro" preload="auto">
   <source src="bonita-intro%202.m4a" type="audio/mp4">
 </audio>
@@ -367,7 +368,7 @@ button:disabled { opacity:.7; cursor:wait; }
   <source src="Hozier.m4a" type="audio/mp4">
 </audio>
 
-<!-- ORIGINAL INTRO SCREEN -->
+<!-- FIRST SCREEN -->
 
 <main class="container" id="welcome">
 
@@ -395,6 +396,7 @@ button:disabled { opacity:.7; cursor:wait; }
           <stop offset="100%" stop-color="#987039"/>
         </linearGradient>
       </defs>
+
       <path d="M17 76 L8 30 L38 52 L70 8 L102 52 L132 30 L123 76 Z" fill="url(#gold)" stroke="#A77C38" stroke-width="2" stroke-linejoin="round"/>
       <path d="M19 69 Q40 42 70 15 Q100 42 121 69" fill="none" stroke="#FFF3CC" stroke-width="2"/>
       <path d="M38 52 Q50 68 70 70 Q90 68 102 52" fill="none" stroke="#A77C38" stroke-width="1.5"/>
@@ -442,7 +444,7 @@ button:disabled { opacity:.7; cursor:wait; }
   <div class="bottom-decoration">✧ ♡ ✧ ♡ ✧</div>
 </main>
 
-<!-- ORIGINAL WELCOME SCREEN -->
+<!-- SECOND SCREEN -->
 
 <main class="container" id="nextScreen">
 
@@ -506,6 +508,7 @@ button:disabled { opacity:.7; cursor:wait; }
     <h1>THE BONITA<br>HEADQUARTERS</h1>
     <p class="subtitle">Welcome home, Winchester.</p>
     <div class="divider"></div>
+
     <p class="message">
       Your mission is simple.
       <br><br>
@@ -548,7 +551,7 @@ button:disabled { opacity:.7; cursor:wait; }
     </div>
   </section>
 
-  <!-- EMERGENCY PROTOCOL -->
+  <!-- BONITA EMERGENCY PROTOCOL -->
 
   <section class="section-card">
     <div class="section-label">PRIORITY ALERT // 005</div>
@@ -563,42 +566,74 @@ button:disabled { opacity:.7; cursor:wait; }
     <p style="margin-top:14px;font-size:12px;">Warning: Compliments will be issued without permission.</p>
   </section>
 
-  <!-- WINCHESTER FILES -->
+  <!-- VALANCE'S PERSONAL PROFILE -->
 
   <section class="section-card">
-    <div class="section-label">SUBJECT PROFILE // 006</div>
-    <h2>THE WINCHESTER FILES</h2>
-    <p>Official records on the suspect.</p>
+    <div class="section-label">PERSONAL RECORD // 006</div>
+
+    <h2>THE BOY I ADORE ♡</h2>
+
+    <p class="subtitle">An extremely important person in my universe.</p>
+
+    <div class="divider"></div>
 
     <div class="file-list">
+
       <div class="file-item">
-        <strong>CALL OF DUTY MOBILE</strong><br>
-        Codename: Winchester.<br>
-        Known for exceptional gaming skills and occasional AHHHH incidents when losing.
+        <strong>NAME</strong><br>
+        Valance
       </div>
 
       <div class="file-item">
-        <strong>BLACK NOIR</strong><br>
-        Favourite operator. Silent, intimidating and apparently very cool.
+        <strong>AGE</strong><br>
+        24 years young
       </div>
 
       <div class="file-item">
-        <strong>DEAN WINCHESTER</strong><br>
-        Supernatural affiliation confirmed. Excellent taste in fictional men.
+        <strong>BIRTHDAY</strong><br>
+        15 September 2002
       </div>
 
       <div class="file-item">
-        <strong>TERMINATOR PROTOCOL</strong><br>
-        “I'll be back.”<br>
-        “Hasta la vista, baby.”<br>
-        “Come with me if you want to live.”
+        <strong>OFFICIAL NICKNAME</strong><br>
+        Stinky Winky ♡
       </div>
 
       <div class="file-item">
-        <strong>KNOWN BEHAVIOUR</strong><br>
-        May scream AHHHH when a match goes terribly wrong. Investigation ongoing.
+        <strong>PERSONAL INTERESTS</strong><br>
+        Gaming, and apparently his girlfriend. His priorities are questionable, but I approve.
       </div>
+
+      <div class="file-item">
+        <strong>FAVOURITE THINGS</strong><br>
+        His girl and KFC. A man of excellent taste.
+      </div>
+
     </div>
+
+    <div class="divider"></div>
+
+    <h3>A LITTLE DESCRIPTION OF HIM</h3>
+
+    <p>
+      Beautiful curly hair, the cutest puppy eyes and the most adorable cheeks.
+      <br><br>
+      The most annoying little ragebait in existence, but somehow blessed with the most amazing laugh.
+      <br><br>
+      And there's something about him that I noticed today. A tiny beauty spot on his nose.
+      <br><br>
+      ARGH. He's so cute.
+      <br><br>
+      It's the little things, really. The details I notice without even trying. The things that make him him.
+      <br><br>
+      He's my favourite person, my handsome boy and my very own Stinky Winky.
+    </p>
+
+    <div class="signature">
+      Unfortunately for him, I'm completely obsessed. ♡
+    </div>
+
+    <div class="bottom-decoration">✧ ♡ ✧ ♡ ✧</div>
   </section>
 
   <!-- LOVE LETTER -->
@@ -837,7 +872,7 @@ const compliments = [
   "You never have to earn my affection by looking a certain way.",
   "You are precious to me.",
   "Your heart makes you even more beautiful.",
-  "You are my handsome Winchester.",
+  "You are my handsome boy.",
   "I would pick you out of every crowd.",
   "You are loved beyond your appearance.",
   "You make me smile without even knowing it.",
@@ -865,7 +900,7 @@ function newCompliment() {
     compliments[next];
 }
 
-/* EVIDENCE PHOTO ENLARGEMENT */
+/* PHOTO ENLARGEMENT */
 
 function openPhoto(source) {
   document.getElementById("enlargedPhoto").src = source;
