@@ -133,9 +133,7 @@ body {
   width: 105px;
   height: 90px;
   margin: 0 auto 18px;
-
   filter: drop-shadow(0 4px 7px #C49B5066);
-
   animation: crownGlow 3s ease-in-out infinite;
 }
 
@@ -213,7 +211,6 @@ h1 {
 button {
   width: 100%;
   padding: 17px 12px;
-
   border: 1.5px solid #C49B50;
   border-radius: 15px;
 
@@ -230,7 +227,6 @@ button {
   font-size: 13px;
   font-weight: bold;
   letter-spacing: 2px;
-
   cursor: pointer;
 
   box-shadow:
@@ -604,27 +600,20 @@ async function startMission() {
 
   try {
 
-    // Start both tracks from the user's button tap
     await music.play();
     await voice.play();
 
     button.textContent = "TRANSMISSION IN PROGRESS...";
 
-   // Gradually raise the background music to just 4%
-let volume = 0;
+    // Hozier: maximum 1% volume
+    let volume = 0;
 
-fadeTimer = setInterval(() => {
+    fadeTimer = setInterval(() => {
 
-  volume += 0.002;
-  music.volume = Math.min(volume, 0.04); // Gradually raise the background music to just 4%
-let volume = 0;
+      volume += 0.0005;
+      music.volume = Math.min(volume, 0.01);
 
-fadeTimer = setInterval(() => {
-
-  volume += 0.002;
-  music.volume = Math.min(volume, 0.04);
-
-      if (volume >= 0.18) {
+      if (volume >= 0.01) {
         clearInterval(fadeTimer);
         fadeTimer = null;
       }
@@ -662,12 +651,11 @@ voice.addEventListener("ended", () => {
     fadeTimer = null;
   }
 
-  // Fade out the music
   let volume = music.volume;
 
   fadeTimer = setInterval(() => {
 
-    volume -= 0.01;
+    volume -= 0.001;
     music.volume = Math.max(volume, 0);
 
     if (volume <= 0) {
@@ -677,7 +665,6 @@ voice.addEventListener("ended", () => {
 
       music.pause();
 
-      // Reveal the welcome screen
       document.getElementById("welcome").style.display = "none";
       document.getElementById("nextScreen").style.display = "block";
 
