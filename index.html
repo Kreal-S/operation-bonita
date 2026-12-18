@@ -4,300 +4,354 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Operation Bonita | Valance</title>
 
 <style>
 :root {
-  --blue: #C5E4F7;
-  --cream: #FFFAF1;
-  --gold: #C9A45F;
-  --lavender: #D8C5F1;
-  --pink: #F2D9E8;
-  --ink: #514466;
-  --darkgold: #94703D;
+  --blue:#C5E4F7;
+  --cream:#FFFAF1;
+  --gold:#C9A45F;
+  --lavender:#D8C5F1;
+  --pink:#F2D9E8;
+  --ink:#514466;
+  --darkgold:#94703D;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+* { margin:0; padding:0; box-sizing:border-box; }
 
 body {
-  min-height: 100vh;
-  padding: 30px 17px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow-x: hidden;
-  font-family: Georgia, serif;
-  color: var(--ink);
-
+  min-height:100vh;
+  padding:30px 17px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow-x:hidden;
+  font-family:Georgia,serif;
+  color:var(--ink);
   background:
-    radial-gradient(ellipse at 15% 10%, #E9DFF9, transparent 38%),
-    radial-gradient(ellipse at 85% 85%, #C2E3F6, transparent 42%),
-    linear-gradient(145deg, #FFFAF1, #EAF5FC);
+    radial-gradient(ellipse at 15% 10%,#E9DFF9,transparent 38%),
+    radial-gradient(ellipse at 85% 85%,#C2E3F6,transparent 42%),
+    linear-gradient(145deg,#FFFAF1,#EAF5FC);
 }
 
-/* FLOATING GLITTER */
-
 #sparkles {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-  z-index: 0;
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:0;
 }
 
 .sparkle {
-  position: absolute;
-  color: #C49B50;
-  animation: twinkle 3s infinite ease-in-out;
-  opacity: .65;
+  position:absolute;
+  color:#C49B50;
+  animation:twinkle 3s infinite ease-in-out;
+  opacity:.65;
 }
 
 @keyframes twinkle {
-  0%, 100% {
-    opacity: .2;
-    transform: scale(.7) rotate(0deg);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.3) rotate(45deg);
-  }
+  0%,100% { opacity:.2; transform:scale(.7) rotate(0deg); }
+  50% { opacity:1; transform:scale(1.3) rotate(45deg); }
 }
 
-/* MAIN CARD */
-
 .container {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 480px;
-  padding: 38px 24px;
-  text-align: center;
-  border: 2px solid transparent;
-  border-radius: 25px;
-
+  position:relative;
+  z-index:1;
+  width:100%;
+  max-width:480px;
+  padding:38px 24px;
+  text-align:center;
+  border:2px solid transparent;
+  border-radius:25px;
   background:
-    linear-gradient(145deg, #FFFEFA, #FFF5EB) padding-box,
-    linear-gradient(
-      125deg,
-      #A77C38,
-      #F9E8B6,
-      #C39A4F,
-      #FFF0BF,
-      #A77C38
-    ) border-box;
-
-  box-shadow:
-    0 12px 45px #8E80A333,
-    0 0 30px #D8C5F166;
-
-  animation: appear 1s ease;
+    linear-gradient(145deg,#FFFEFA,#FFF5EB) padding-box,
+    linear-gradient(125deg,#A77C38,#F9E8B6,#C39A4F,#FFF0BF,#A77C38) border-box;
+  box-shadow:0 12px 45px #8E80A333,0 0 30px #D8C5F166;
+  animation:appear 1s ease;
 }
 
 @keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity:0; transform:translateY(18px); }
+  to { opacity:1; transform:translateY(0); }
 }
 
-/* DECORATIONS */
-
 .top-decoration {
-  color: var(--gold);
-  font-size: 19px;
-  letter-spacing: 9px;
-  margin-bottom: 20px;
+  color:var(--gold);
+  font-size:19px;
+  letter-spacing:9px;
+  margin-bottom:20px;
 }
 
 .label {
-  color: #9D7A43;
-  font-size: 10px;
-  letter-spacing: 3px;
-  line-height: 1.8;
-  margin-bottom: 25px;
+  color:#9D7A43;
+  font-size:10px;
+  letter-spacing:3px;
+  line-height:1.8;
+  margin-bottom:25px;
 }
 
-/* CUSTOM ROYAL TIARA */
-
 .crown {
-  display: block;
-  width: 105px;
-  height: 90px;
-  margin: 0 auto 18px;
-  filter: drop-shadow(0 4px 7px #C49B5066);
-  animation: crownGlow 3s ease-in-out infinite;
+  display:block;
+  width:105px;
+  height:90px;
+  margin:0 auto 18px;
+  filter:drop-shadow(0 4px 7px #C49B5066);
+  animation:crownGlow 3s ease-in-out infinite;
 }
 
 @keyframes crownGlow {
-  0%, 100% {
-    filter: drop-shadow(0 3px 5px #D9B76C55);
-  }
-  50% {
-    filter: drop-shadow(0 4px 14px #D9B76CAA);
-  }
+  0%,100% { filter:drop-shadow(0 3px 5px #D9B76C55); }
+  50% { filter:drop-shadow(0 4px 14px #D9B76CAA); }
 }
 
-/* HEADINGS */
-
 h1 {
-  font-size: clamp(30px, 8vw, 40px);
-  line-height: 1.2;
-  letter-spacing: 2px;
-  color: #75618D;
-  text-shadow: 0 2px 12px #D8C5F1;
-  margin-bottom: 18px;
+  font-size:clamp(30px,8vw,40px);
+  line-height:1.2;
+  letter-spacing:2px;
+  color:#75618D;
+  text-shadow:0 2px 12px #D8C5F1;
+  margin-bottom:18px;
+}
+
+h2 {
+  font-size:23px;
+  line-height:1.4;
+  color:#75618D;
+  margin-bottom:15px;
+}
+
+h3 {
+  color:#9275A8;
+  font-size:17px;
+  margin-bottom:10px;
 }
 
 .subtitle {
-  color: #71839A;
-  font-size: 15px;
-  line-height: 1.9;
+  color:#71839A;
+  font-size:15px;
+  line-height:1.9;
 }
-
-/* GOLD DIVIDER */
 
 .divider {
-  width: 85%;
-  height: 1.5px;
-  margin: 27px auto;
-
-  background: linear-gradient(
-    90deg,
-    transparent,
-    #A77C38,
-    #FFF0BD,
-    #C49B50,
-    #FFF0BD,
-    #A77C38,
-    transparent
-  );
+  width:85%;
+  height:1.5px;
+  margin:27px auto;
+  background:linear-gradient(90deg,transparent,#A77C38,#FFF0BD,#C49B50,#FFF0BD,#A77C38,transparent);
 }
 
-/* TEXT */
-
 .warning {
-  color: #9B7944;
-  font-size: 12px;
-  letter-spacing: 3px;
-  margin-bottom: 21px;
+  color:#9B7944;
+  font-size:12px;
+  letter-spacing:3px;
+  margin-bottom:21px;
 }
 
 .message {
-  color: #5B526D;
-  font-size: 16px;
-  line-height: 1.9;
-  margin-bottom: 28px;
+  color:#5B526D;
+  font-size:16px;
+  line-height:1.9;
+  margin-bottom:28px;
 }
 
 .signature {
-  color: #9275A8;
-  font-style: italic;
-  font-size: 17px;
-  line-height: 1.8;
-  margin-top: 25px;
+  color:#9275A8;
+  font-style:italic;
+  font-size:17px;
+  line-height:1.8;
+  margin-top:25px;
 }
-
-/* BUTTON */
 
 button {
-  width: 100%;
-  padding: 17px 12px;
-  border: 1.5px solid #C49B50;
-  border-radius: 15px;
-
-  background: linear-gradient(
-    120deg,
-    #C3E3F7,
-    #E1D0F5,
-    #F7DFEB,
-    #FFF0C9
-  );
-
-  color: #645078;
-  font-family: Georgia, serif;
-  font-size: 13px;
-  font-weight: bold;
-  letter-spacing: 2px;
-  cursor: pointer;
-
-  box-shadow:
-    0 5px 20px #C4A5CF55,
-    inset 0 1px 3px #FFFFFF;
-
-  transition: .3s;
+  width:100%;
+  padding:15px 12px;
+  border:1.5px solid #C49B50;
+  border-radius:15px;
+  background:linear-gradient(120deg,#C3E3F7,#E1D0F5,#F7DFEB,#FFF0C9);
+  color:#645078;
+  font-family:Georgia,serif;
+  font-size:13px;
+  font-weight:bold;
+  letter-spacing:1.5px;
+  cursor:pointer;
+  box-shadow:0 5px 20px #C4A5CF55,inset 0 1px 3px #FFFFFF;
+  transition:.3s;
+  margin-top:8px;
 }
 
-button:active {
-  transform: scale(.96);
-}
-
-button:hover {
-  box-shadow: 0 0 25px #D9B76C88;
-}
-
-button:disabled {
-  opacity: .7;
-  cursor: wait;
-}
-
-/* FOOTER */
+button:active { transform:scale(.96); }
+button:hover { box-shadow:0 0 25px #D9B76C88; }
+button:disabled { opacity:.7; cursor:wait; }
 
 .footer {
-  color: #A18B72;
-  font-size: 10px;
-  letter-spacing: 1.5px;
-  line-height: 1.8;
-  margin-top: 28px;
+  color:#A18B72;
+  font-size:10px;
+  letter-spacing:1.5px;
+  line-height:1.8;
+  margin-top:28px;
 }
 
 .bottom-decoration {
-  margin-top: 24px;
-  color: #B89ACD;
-  font-size: 19px;
-  letter-spacing: 8px;
+  margin-top:24px;
+  color:#B89ACD;
+  font-size:19px;
+  letter-spacing:8px;
 }
 
-/* SECOND SCREEN */
-
-#nextScreen {
-  display: none;
-}
-
-/* AUDIO STATUS */
+#nextScreen,#dashboard { display:none; }
 
 #audioStatus {
-  display: none;
-  margin-top: 20px;
-  font-size: 10px;
-  line-height: 1.8;
+  display:none;
+  margin-top:20px;
+  font-size:10px;
+  line-height:1.8;
 }
 
-/* MOBILE */
+/* NEW EXPERIENCE SECTIONS */
 
-@media(max-width: 380px) {
-  .container {
-    padding: 30px 18px;
-  }
+#dashboard { width:100%; max-width:480px; }
 
-  .message {
-    font-size: 15px;
-  }
-
-  .crown {
-    width: 90px;
-    height: 78px;
-  }
+.section-card {
+  position:relative;
+  z-index:1;
+  width:100%;
+  margin:18px auto;
+  padding:26px 21px;
+  text-align:center;
+  border:2px solid transparent;
+  border-radius:22px;
+  background:
+    linear-gradient(145deg,#FFFEFA,#FFF5EB) padding-box,
+    linear-gradient(125deg,#A77C38,#F9E8B6,#C39A4F,#FFF0BF,#A77C38) border-box;
+  box-shadow:0 8px 30px #8E80A322;
 }
 
+.section-card p {
+  font-size:15px;
+  line-height:1.9;
+  color:#5B526D;
+}
+
+.section-label {
+  color:#9D7A43;
+  font-size:10px;
+  letter-spacing:3px;
+  margin-bottom:14px;
+}
+
+.music-player {
+  padding:17px;
+  border-radius:16px;
+  background:#EAF1F8;
+  margin-top:18px;
+}
+
+.music-player p { margin-bottom:10px; }
+
+.music-player button { margin-top:5px; }
+
+.archive-photo {
+  width:100%;
+  display:block;
+  border-radius:15px;
+  border:2px solid #C9A45F;
+  margin:15px auto 10px;
+  cursor:pointer;
+  box-shadow:0 5px 18px #8E80A322;
+}
+
+.exhibit {
+  padding:15px 0;
+  border-bottom:1px solid #E6D5B5;
+}
+
+.exhibit:last-child { border-bottom:none; }
+
+.exhibit small {
+  color:#9B7944;
+  letter-spacing:2px;
+  font-size:10px;
+}
+
+.compliment-box {
+  padding:22px 15px;
+  background:#F4EDF9;
+  border-radius:16px;
+  margin:15px 0;
+  min-height:110px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.compliment-box p {
+  font-size:17px;
+  font-style:italic;
+  color:#75618D;
+}
+
+.file-list {
+  text-align:left;
+  margin-top:15px;
+}
+
+.file-item {
+  padding:13px;
+  margin:9px 0;
+  border-radius:12px;
+  background:#F2EDF7;
+  line-height:1.7;
+  color:#5B526D;
+  font-size:14px;
+}
+
+.letter {
+  text-align:left;
+  white-space:normal;
+  font-size:15px;
+  line-height:2;
+  color:#5B526D;
+}
+
+.secret-box {
+  padding:18px;
+  background:#F4EDF9;
+  border-radius:16px;
+  margin:15px 0;
+}
+
+#secretMessage,#finalMessage { display:none; }
+
+.photo-modal {
+  display:none;
+  position:fixed;
+  z-index:10;
+  inset:0;
+  background:#211B2AEF;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.photo-modal img {
+  max-width:100%;
+  max-height:80vh;
+  border:3px solid #C9A45F;
+  border-radius:15px;
+}
+
+.photo-modal button {
+  position:absolute;
+  top:20px;
+  right:20px;
+  width:auto;
+  padding:10px 17px;
+}
+
+@media(max-width:380px) {
+  .container { padding:30px 18px; }
+  .message { font-size:15px; }
+  .crown { width:90px; height:78px; }
+}
 </style>
 </head>
 
@@ -305,36 +359,23 @@ button:disabled {
 
 <div id="sparkles"></div>
 
-<!-- AUDIO FILES -->
-
-<audio id="backgroundMusic" preload="auto">
-  <source src="Hozier.m4a" type="audio/mp4">
-</audio>
-
 <audio id="voiceIntro" preload="auto">
   <source src="bonita-intro%202.m4a" type="audio/mp4">
 </audio>
 
-<!-- FIRST SCREEN -->
+<audio id="backgroundMusic" preload="none" loop>
+  <source src="Hozier.m4a" type="audio/mp4">
+</audio>
+
+<!-- ORIGINAL INTRO SCREEN -->
 
 <main class="container" id="welcome">
 
-  <div class="top-decoration">
-    ✧ ♡ ✧
-  </div>
-
-  <div class="label">
-    CLASSIFIED TRANSMISSION // 001
-  </div>
-
-  <!-- LUXURY GOLD TIARA -->
+  <div class="top-decoration">✧ ♡ ✧</div>
+  <div class="label">CLASSIFIED TRANSMISSION // 001</div>
 
   <div class="crown">
-    <svg viewBox="0 0 140 115"
-         width="100%"
-         height="100%"
-         xmlns="http://www.w3.org/2000/svg">
-
+    <svg viewBox="0 0 140 115" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stop-color="#FFF2C9"/>
@@ -343,90 +384,32 @@ button:disabled {
           <stop offset="75%" stop-color="#B48A43"/>
           <stop offset="100%" stop-color="#F8E5B2"/>
         </linearGradient>
-
         <linearGradient id="purpleGem" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stop-color="#F4E9FF"/>
           <stop offset="50%" stop-color="#C4A3E8"/>
           <stop offset="100%" stop-color="#8060A8"/>
         </linearGradient>
-
         <linearGradient id="goldBand" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#FFF1BF"/>
           <stop offset="45%" stop-color="#C39A4D"/>
           <stop offset="100%" stop-color="#987039"/>
         </linearGradient>
       </defs>
-
-      <path
-        d="M17 76 L8 30 L38 52 L70 8 L102 52 L132 30 L123 76 Z"
-        fill="url(#gold)"
-        stroke="#A77C38"
-        stroke-width="2"
-        stroke-linejoin="round"/>
-
-      <path
-        d="M19 69 Q40 42 70 15 Q100 42 121 69"
-        fill="none"
-        stroke="#FFF3CC"
-        stroke-width="2"/>
-
-      <path
-        d="M38 52 Q50 68 70 70 Q90 68 102 52"
-        fill="none"
-        stroke="#A77C38"
-        stroke-width="1.5"/>
-
-      <path
-        d="M20 55 Q29 37 38 52 Q29 66 20 55"
-        fill="none"
-        stroke="#FFF0C4"
-        stroke-width="1.5"/>
-
-      <path
-        d="M120 55 Q111 37 102 52 Q111 66 120 55"
-        fill="none"
-        stroke="#FFF0C4"
-        stroke-width="1.5"/>
-
-      <path
-        d="M17 76 Q70 89 123 76 L119 91 Q70 105 21 91 Z"
-        fill="url(#goldBand)"
-        stroke="#A77C38"
-        stroke-width="2"/>
-
-      <path
-        d="M25 80 Q70 94 115 80"
-        fill="none"
-        stroke="#FFF3CC"
-        stroke-width="2"/>
-
-      <path
-        d="M70 57 L81 69 L70 83 L59 69 Z"
-        fill="url(#purpleGem)"
-        stroke="#A77C38"
-        stroke-width="2"/>
-
-      <path
-        d="M70 59 L70 81 M59 69 L81 69"
-        stroke="#F8ECFF"
-        stroke-width="1.2"
-        fill="none"/>
-
-      <circle cx="38" cy="52" r="5"
-        fill="url(#purpleGem)" stroke="#A77C38"/>
-
-      <circle cx="102" cy="52" r="5"
-        fill="url(#purpleGem)" stroke="#A77C38"/>
-
-      <circle cx="70" cy="9" r="5"
-        fill="url(#purpleGem)" stroke="#A77C38"/>
-
+      <path d="M17 76 L8 30 L38 52 L70 8 L102 52 L132 30 L123 76 Z" fill="url(#gold)" stroke="#A77C38" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M19 69 Q40 42 70 15 Q100 42 121 69" fill="none" stroke="#FFF3CC" stroke-width="2"/>
+      <path d="M38 52 Q50 68 70 70 Q90 68 102 52" fill="none" stroke="#A77C38" stroke-width="1.5"/>
+      <path d="M20 55 Q29 37 38 52 Q29 66 20 55" fill="none" stroke="#FFF0C4" stroke-width="1.5"/>
+      <path d="M120 55 Q111 37 102 52 Q111 66 120 55" fill="none" stroke="#FFF0C4" stroke-width="1.5"/>
+      <path d="M17 76 Q70 89 123 76 L119 91 Q70 105 21 91 Z" fill="url(#goldBand)" stroke="#A77C38" stroke-width="2"/>
+      <path d="M25 80 Q70 94 115 80" fill="none" stroke="#FFF3CC" stroke-width="2"/>
+      <path d="M70 57 L81 69 L70 83 L59 69 Z" fill="url(#purpleGem)" stroke="#A77C38" stroke-width="2"/>
+      <path d="M70 59 L70 81 M59 69 L81 69" stroke="#F8ECFF" stroke-width="1.2" fill="none"/>
+      <circle cx="38" cy="52" r="5" fill="url(#purpleGem)" stroke="#A77C38"/>
+      <circle cx="102" cy="52" r="5" fill="url(#purpleGem)" stroke="#A77C38"/>
+      <circle cx="70" cy="9" r="5" fill="url(#purpleGem)" stroke="#A77C38"/>
       <circle cx="8" cy="30" r="2.5" fill="#FFF0BD"/>
       <circle cx="132" cy="30" r="2.5" fill="#FFF0BD"/>
-
-      <path d="M70 1 L73 7 L70 13 L67 7 Z"
-        fill="#F8E7B2"/>
-
+      <path d="M70 1 L73 7 L70 13 L67 7 Z" fill="#F8E7B2"/>
     </svg>
   </div>
 
@@ -434,8 +417,7 @@ button:disabled {
 
   <p class="subtitle">
     A highly confidential mission has been assigned.
-    <br>
-    Subject identification required.
+    <br>Subject identification required.
   </p>
 
   <div class="divider"></div>
@@ -450,42 +432,25 @@ button:disabled {
     And no, you are not allowed to argue.
   </p>
 
-  <button id="startButton" onclick="startMission()">
-    START MISSION ✧
-  </button>
+  <button id="startButton" onclick="startMission()">START MISSION ✧</button>
 
   <p id="audioStatus" class="warning">
     CLASSIFIED TRANSMISSION IN PROGRESS...
   </p>
 
-  <div class="footer">
-    PROPERTY OF THE POOPY PRINCESS
-  </div>
-
-  <div class="bottom-decoration">
-    ✧ ♡ ✧ ♡ ✧
-  </div>
-
+  <div class="footer">PROPERTY OF THE POOPY PRINCESS</div>
+  <div class="bottom-decoration">✧ ♡ ✧ ♡ ✧</div>
 </main>
 
-<!-- SECOND SCREEN -->
+<!-- ORIGINAL WELCOME SCREEN -->
 
 <main class="container" id="nextScreen">
 
-  <div class="top-decoration">
-    ✧ ♡ ✧
-  </div>
-
-  <div class="label">
-    ACCESS GRANTED // 002
-  </div>
+  <div class="top-decoration">✧ ♡ ✧</div>
+  <div class="label">ACCESS GRANTED // 002</div>
 
   <div class="crown">
-    <svg viewBox="0 0 140 115"
-         width="100%"
-         height="100%"
-         xmlns="http://www.w3.org/2000/svg">
-
+    <svg viewBox="0 0 140 115" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="gold2" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stop-color="#FFF2C9"/>
@@ -494,53 +459,23 @@ button:disabled {
           <stop offset="75%" stop-color="#B48A43"/>
           <stop offset="100%" stop-color="#F8E5B2"/>
         </linearGradient>
-
         <linearGradient id="purpleGem2" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stop-color="#F4E9FF"/>
           <stop offset="50%" stop-color="#C4A3E8"/>
           <stop offset="100%" stop-color="#8060A8"/>
         </linearGradient>
       </defs>
-
-      <path
-        d="M17 76 L8 30 L38 52 L70 8 L102 52 L132 30 L123 76 Z"
-        fill="url(#gold2)"
-        stroke="#A77C38"
-        stroke-width="2"
-        stroke-linejoin="round"/>
-
-      <path
-        d="M19 69 Q40 42 70 15 Q100 42 121 69"
-        fill="none"
-        stroke="#FFF3CC"
-        stroke-width="2"/>
-
-      <path
-        d="M17 76 Q70 89 123 76 L119 91 Q70 105 21 91 Z"
-        fill="url(#gold2)"
-        stroke="#A77C38"
-        stroke-width="2"/>
-
-      <path
-        d="M70 57 L81 69 L70 83 L59 69 Z"
-        fill="url(#purpleGem2)"
-        stroke="#A77C38"
-        stroke-width="2"/>
-
-      <circle cx="38" cy="52" r="5"
-        fill="url(#purpleGem2)" stroke="#A77C38"/>
-
-      <circle cx="102" cy="52" r="5"
-        fill="url(#purpleGem2)" stroke="#A77C38"/>
-
-      <circle cx="70" cy="9" r="5"
-        fill="url(#purpleGem2)" stroke="#A77C38"/>
-
+      <path d="M17 76 L8 30 L38 52 L70 8 L102 52 L132 30 L123 76 Z" fill="url(#gold2)" stroke="#A77C38" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M19 69 Q40 42 70 15 Q100 42 121 69" fill="none" stroke="#FFF3CC" stroke-width="2"/>
+      <path d="M17 76 Q70 89 123 76 L119 91 Q70 105 21 91 Z" fill="url(#gold2)" stroke="#A77C38" stroke-width="2"/>
+      <path d="M70 57 L81 69 L70 83 L59 69 Z" fill="url(#purpleGem2)" stroke="#A77C38" stroke-width="2"/>
+      <circle cx="38" cy="52" r="5" fill="url(#purpleGem2)" stroke="#A77C38"/>
+      <circle cx="102" cy="52" r="5" fill="url(#purpleGem2)" stroke="#A77C38"/>
+      <circle cx="70" cy="9" r="5" fill="url(#purpleGem2)" stroke="#A77C38"/>
     </svg>
   </div>
 
   <h1>WELCOME,<br>VALANCE.</h1>
-
   <div class="divider"></div>
 
   <p class="message">
@@ -551,34 +486,249 @@ button:disabled {
     You have no idea what your girlfriend has prepared for you.
   </p>
 
-  <p class="warning">
-    MISSION STATUS: INITIATED
-  </p>
+  <p class="warning">MISSION STATUS: INITIATED</p>
+  <div class="signature">Your Poopy Princess loves you.</div>
 
-  <div class="signature">
-    Your Poopy Princess loves you.
-  </div>
+  <button onclick="enterDashboard()">ENTER YOUR MISSION ✧</button>
 
-  <div class="bottom-decoration">
-    ✧ ♡ ✧ ♡ ✧
-  </div>
-
-  <div class="footer">
-    END OF TRANSMISSION
-  </div>
-
+  <div class="bottom-decoration">✧ ♡ ✧ ♡ ✧</div>
+  <div class="footer">END OF TRANSMISSION</div>
 </main>
+
+<!-- MAIN DASHBOARD -->
+
+<div id="dashboard">
+
+  <main class="container">
+    <div class="top-decoration">✧ ♡ ✧</div>
+    <div class="label">HEADQUARTERS // 003</div>
+    <div class="crown">👑</div>
+    <h1>THE BONITA<br>HEADQUARTERS</h1>
+    <p class="subtitle">Welcome home, Winchester.</p>
+    <div class="divider"></div>
+    <p class="message">
+      Your mission is simple.
+      <br><br>
+      Remember that you are loved, appreciated, ridiculously handsome and unfortunately stuck with your Poopy Princess.
+    </p>
+
+    <div class="music-player">
+      <p class="warning">OFFICIAL MISSION SOUNDTRACK</p>
+      <h3>Hozier ♡</h3>
+      <p>Background music for the handsome suspect.</p>
+      <button id="musicButton" onclick="toggleMusic()">PLAY MUSIC ♫</button>
+    </div>
+
+    <div class="footer">PROPERTY OF THE POOPY PRINCESS</div>
+  </main>
+
+  <!-- EVIDENCE ARCHIVE -->
+
+  <section class="section-card">
+    <div class="section-label">CONFIDENTIAL RECORDS // 004</div>
+    <h2>WINCHESTER EVIDENCE ARCHIVE</h2>
+    <p>Three pieces of highly incriminating evidence.</p>
+
+    <div class="exhibit">
+      <small>EXHIBIT 001 — THE ORIGINAL WINCHESTER</small>
+      <img class="archive-photo" src="evidence-001.jpeg" alt="Valance as a baby" onclick="openPhoto(this.src)">
+      <p>Suspect was already communicating with headquarters at a suspiciously young age.</p>
+    </div>
+
+    <div class="exhibit">
+      <small>EXHIBIT 002 — THE PHONE INCIDENT</small>
+      <img class="archive-photo" src="evidence-002.jpeg" alt="Valance as a little boy" onclick="openPhoto(this.src)">
+      <p>Evidence suggests he has always been important enough to receive calls.</p>
+    </div>
+
+    <div class="exhibit">
+      <small>EXHIBIT 003 — THE BABY FACE</small>
+      <img class="archive-photo" src="evidence-003.jpeg" alt="Valance as a child" onclick="openPhoto(this.src)">
+      <p>Excessive cuteness. No defence accepted.</p>
+    </div>
+  </section>
+
+  <!-- EMERGENCY PROTOCOL -->
+
+  <section class="section-card">
+    <div class="section-label">PRIORITY ALERT // 005</div>
+    <h2>BONITA EMERGENCY PROTOCOL</h2>
+    <p>For emergencies involving the suspect feeling ugly.</p>
+
+    <div class="compliment-box">
+      <p id="complimentText">Press the button, handsome boy.</p>
+    </div>
+
+    <button onclick="newCompliment()">I FEEL UGLY</button>
+    <p style="margin-top:14px;font-size:12px;">Warning: Compliments will be issued without permission.</p>
+  </section>
+
+  <!-- WINCHESTER FILES -->
+
+  <section class="section-card">
+    <div class="section-label">SUBJECT PROFILE // 006</div>
+    <h2>THE WINCHESTER FILES</h2>
+    <p>Official records on the suspect.</p>
+
+    <div class="file-list">
+      <div class="file-item">
+        <strong>CALL OF DUTY MOBILE</strong><br>
+        Codename: Winchester.<br>
+        Known for exceptional gaming skills and occasional AHHHH incidents when losing.
+      </div>
+
+      <div class="file-item">
+        <strong>BLACK NOIR</strong><br>
+        Favourite operator. Silent, intimidating and apparently very cool.
+      </div>
+
+      <div class="file-item">
+        <strong>DEAN WINCHESTER</strong><br>
+        Supernatural affiliation confirmed. Excellent taste in fictional men.
+      </div>
+
+      <div class="file-item">
+        <strong>TERMINATOR PROTOCOL</strong><br>
+        “I'll be back.”<br>
+        “Hasta la vista, baby.”<br>
+        “Come with me if you want to live.”
+      </div>
+
+      <div class="file-item">
+        <strong>KNOWN BEHAVIOUR</strong><br>
+        May scream AHHHH when a match goes terribly wrong. Investigation ongoing.
+      </div>
+    </div>
+  </section>
+
+  <!-- LOVE LETTER -->
+
+  <section class="section-card">
+    <div class="section-label">PERSONAL TRANSMISSION // 007</div>
+    <h2>A LETTER FROM YOUR BONITA</h2>
+    <div class="divider"></div>
+
+    <div class="letter">
+      Everytime you say you feel and look ugly, it makes me realise like hey Kreal, you're not doing a good job at reminding your sweet boy that he's perfect.
+
+      <br><br>
+
+      So let me do it now, come to me, disheveled, sick, unshowered, overgrown beard, under eye bags, dark circles, pimples, no pimples, hyperpigmentation, beer belly, untidy, mentally exhausted, tired entirely.
+
+      <br><br>
+
+      I love you. You're still perfect to me.
+
+      <br><br>
+
+      Those things that you think that make you feel disgusting, they're actually what makes me feel like hey he's comfortable around me. He's so adorable. So darn cute and sweet.
+
+      <br><br>
+
+      You could come to me with missing toes and I'd still love you. But please don't lose the fingers, I need those.
+
+      <br><br>
+
+      What I'm trying to say is, I love you. And I don't care what you look like. I do care about how you feel about yourself though.
+
+      <br><br>
+
+      I'll do my best to make you feel bonita.
+
+      <br><br>
+
+      Do you feel bonita babyyyy?
+
+      <br><br>
+
+      Bonsoirrrrr bebebe
+
+      <br><br>
+
+      You're my handsome boy forever and always. I'll remind you daily.
+
+      <br><br>
+
+      I wish you could see yourself through my eyes, but then again don't, because then you'd see how pawvy I am.
+    </div>
+
+    <div class="signature">Forever your Poopy Princess ♡</div>
+  </section>
+
+  <!-- SECRET MISSION -->
+
+  <section class="section-card">
+    <div class="section-label">TOP SECRET // 008</div>
+    <h2>THE SECRET MISSION</h2>
+    <p>Only the chosen Winchester may unlock this message.</p>
+
+    <div class="secret-box">
+      <p id="secretMessage">
+        Congratulations, handsome.
+        <br><br>
+        Your secret mission is to come here and collect unlimited hugs, kisses and affection from your Bonita.
+        <br><br>
+        No expiry date. No conditions. No refunds.
+      </p>
+      <p id="secretPrompt">The password is hidden in plain sight.</p>
+    </div>
+
+    <button onclick="unlockSecret()">UNLOCK SECRET MESSAGE ✧</button>
+  </section>
+
+  <!-- FINAL REVEAL -->
+
+  <section class="section-card">
+    <div class="section-label">FINAL TRANSMISSION // 009</div>
+    <h2>MISSION ACCOMPLISHED</h2>
+
+    <p>
+      You have successfully completed Operation Bonita.
+      <br><br>
+      Your final finding:
+      <br><br>
+      You are loved. You are wanted. You are beautiful.
+    </p>
+
+    <button onclick="revealFinal()">OPEN FINAL MESSAGE ♡</button>
+
+    <div id="finalMessage">
+      <div class="divider"></div>
+      <h2>DO YOU FEEL BONITA?</h2>
+      <p>
+        Because you should, bebebe.
+        <br><br>
+        I love you, Stinky Winky.
+        <br><br>
+        Forever and always.
+        <br><br>
+        — Your Poopy Princess ♡
+      </p>
+    </div>
+
+    <div class="bottom-decoration">✧ ♡ ✧ ♡ ✧</div>
+    <div class="footer">END OF OPERATION BONITA</div>
+  </section>
+
+</div>
+
+<!-- PHOTO ENLARGEMENT -->
+
+<div class="photo-modal" id="photoModal" onclick="closePhoto()">
+  <button onclick="closePhoto()">CLOSE ✕</button>
+  <img id="enlargedPhoto" src="" alt="Enlarged evidence photograph">
+</div>
 
 <script>
 
-/* MISSION TRANSITION AND VOICE AUDIO */
+/* VOICE INTRODUCTION */
 
 const voice = document.getElementById("voiceIntro");
+const music = document.getElementById("backgroundMusic");
 
 let missionStarted = false;
 
 async function startMission() {
-
   if (missionStarted) return;
 
   missionStarted = true;
@@ -594,63 +744,168 @@ async function startMission() {
   voice.currentTime = 0;
 
   try {
-
     await voice.play();
-
     button.textContent = "TRANSMISSION IN PROGRESS...";
-
   } catch (error) {
-
-    voice.pause();
-
     missionStarted = false;
     button.disabled = false;
     button.textContent = "START MISSION ✧";
-
-    status.textContent =
-      "AUDIO ERROR. PLEASE TRY AGAIN.";
-
-    console.error("Audio playback error:", error);
+    status.textContent = "AUDIO ERROR. PLEASE TRY AGAIN.";
+    console.error(error);
   }
 }
 
-
-/* AFTER VOICE RECORDING FINISHES */
-
 voice.addEventListener("ended", () => {
-
-  // Reveal welcome screen
   document.getElementById("welcome").style.display = "none";
   document.getElementById("nextScreen").style.display = "block";
-
-  window.scrollTo(0, 0);
-
+  window.scrollTo(0,0);
 });
 
+/* ENTER DASHBOARD */
+
+function enterDashboard() {
+  document.getElementById("nextScreen").style.display = "none";
+  document.getElementById("dashboard").style.display = "block";
+  window.scrollTo(0,0);
+}
+
+/* HOZIER MUSIC PLAYER */
+
+function toggleMusic() {
+  const button = document.getElementById("musicButton");
+
+  if (music.paused) {
+    music.play().then(() => {
+      button.textContent = "PAUSE MUSIC ♫";
+    }).catch(error => {
+      button.textContent = "COULD NOT PLAY — TRY AGAIN";
+      console.error(error);
+    });
+  } else {
+    music.pause();
+    button.textContent = "PLAY MUSIC ♫";
+  }
+}
+
+music.addEventListener("pause", () => {
+  document.getElementById("musicButton").textContent = "PLAY MUSIC ♫";
+});
+
+music.addEventListener("play", () => {
+  document.getElementById("musicButton").textContent = "PAUSE MUSIC ♫";
+});
+
+/* 50 PERSONAL COMPLIMENTS */
+
+const compliments = [
+  "You are ridiculously handsome. This is not up for debate.",
+  "Your eyes are one of my favourite places to get lost.",
+  "Your smile could fix an absolutely terrible day.",
+  "You are beautiful even when you don't feel like it.",
+  "I love the way you carry yourself.",
+  "You are my favourite person to look at.",
+  "Your face deserves its own museum.",
+  "You have no idea how adorable you are.",
+  "Your imperfections are not imperfections to me.",
+  "You are handsome in every version of yourself.",
+  "I love your sleepy face.",
+  "Your beard, your hair, your eyes. All of it.",
+  "You are allowed to have bad days and still be beautiful.",
+  "I would choose your face in every lifetime.",
+  "You make ordinary moments feel special.",
+  "You are so much more than your reflection.",
+  "I wish you could borrow my eyes for five minutes.",
+  "Your smile is dangerous. Respectfully.",
+  "You are my favourite handsome boy.",
+  "You don't need to look perfect to be loved.",
+  "I love you on your best days and your worst days.",
+  "You are genuinely one of a kind.",
+  "Your existence makes my world softer.",
+  "I adore your personality.",
+  "You are cute even when you're being a menace.",
+  "You are not allowed to insult my favourite human.",
+  "You look good without even trying.",
+  "You are beautiful when you're tired, too.",
+  "Your eyes make me forget what I was saying.",
+  "You are my favourite notification.",
+  "I love every little detail about you.",
+  "You deserve to feel confident and loved.",
+  "Your laugh is one of my favourite sounds.",
+  "You are more handsome than you realise.",
+  "You are my favourite plot twist.",
+  "Even your grumpy face is adorable.",
+  "You never have to earn my affection by looking a certain way.",
+  "You are precious to me.",
+  "Your heart makes you even more beautiful.",
+  "You are my handsome Winchester.",
+  "I would pick you out of every crowd.",
+  "You are loved beyond your appearance.",
+  "You make me smile without even knowing it.",
+  "You are a masterpiece, Stinky Winky.",
+  "You are allowed to be human around me.",
+  "I love the way you exist.",
+  "You deserve every compliment I'm about to give you.",
+  "You are my favourite boy.",
+  "Please stop arguing with your girlfriend. She is correct.",
+  "Do you feel bonita? Because I hope you do."
+];
+
+let lastCompliment = -1;
+
+function newCompliment() {
+  let next;
+
+  do {
+    next = Math.floor(Math.random() * compliments.length);
+  } while (next === lastCompliment);
+
+  lastCompliment = next;
+
+  document.getElementById("complimentText").textContent =
+    compliments[next];
+}
+
+/* EVIDENCE PHOTO ENLARGEMENT */
+
+function openPhoto(source) {
+  document.getElementById("enlargedPhoto").src = source;
+  document.getElementById("photoModal").style.display = "flex";
+}
+
+function closePhoto() {
+  document.getElementById("photoModal").style.display = "none";
+}
+
+/* SECRET MISSION */
+
+function unlockSecret() {
+  document.getElementById("secretMessage").style.display = "block";
+  document.getElementById("secretPrompt").style.display = "none";
+}
+
+/* FINAL MESSAGE */
+
+function revealFinal() {
+  document.getElementById("finalMessage").style.display = "block";
+}
 
 /* FLOATING GOLD SPARKLES */
 
 const sparkleArea = document.getElementById("sparkles");
 
 for (let i = 0; i < 45; i++) {
-
   const star = document.createElement("span");
 
   star.className = "sparkle";
   star.textContent = i % 3 === 0 ? "✧" : "✦";
-
   star.style.left = Math.random() * 100 + "%";
   star.style.top = Math.random() * 100 + "%";
-
   star.style.animationDelay = Math.random() * 4 + "s";
-
-  star.style.fontSize =
-    (8 + Math.random() * 12) + "px";
+  star.style.fontSize = (8 + Math.random() * 12) + "px";
 
   sparkleArea.appendChild(star);
 }
 
 </script>
-
 </body>
 </html>
