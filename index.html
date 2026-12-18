@@ -248,6 +248,11 @@ button:hover {
   box-shadow: 0 0 25px #D9B76C88;
 }
 
+button:disabled {
+  opacity: .7;
+  cursor: wait;
+}
+
 /* FOOTER */
 
 .footer {
@@ -269,6 +274,15 @@ button:hover {
 
 #nextScreen {
   display: none;
+}
+
+/* AUDIO STATUS */
+
+#audioStatus {
+  display: none;
+  margin-top: 20px;
+  font-size: 10px;
+  line-height: 1.8;
 }
 
 /* MOBILE */
@@ -294,6 +308,16 @@ button:hover {
 <body>
 
 <div id="sparkles"></div>
+
+<!-- AUDIO FILES -->
+
+<audio id="backgroundMusic" preload="auto">
+  <source src="Hozier.m4a" type="audio/mp4">
+</audio>
+
+<audio id="voiceIntro" preload="auto">
+  <source src="bonita-intro%202.m4a" type="audio/mp4">
+</audio>
 
 <!-- FIRST SCREEN -->
 
@@ -337,16 +361,12 @@ button:hover {
         </linearGradient>
       </defs>
 
-      <!-- TIARA STRUCTURE -->
-
       <path
         d="M17 76 L8 30 L38 52 L70 8 L102 52 L132 30 L123 76 Z"
         fill="url(#gold)"
         stroke="#A77C38"
         stroke-width="2"
         stroke-linejoin="round"/>
-
-      <!-- INNER FILIGREE -->
 
       <path
         d="M19 69 Q40 42 70 15 Q100 42 121 69"
@@ -360,8 +380,6 @@ button:hover {
         stroke="#A77C38"
         stroke-width="1.5"/>
 
-      <!-- SIDE ORNAMENTS -->
-
       <path
         d="M20 55 Q29 37 38 52 Q29 66 20 55"
         fill="none"
@@ -373,8 +391,6 @@ button:hover {
         fill="none"
         stroke="#FFF0C4"
         stroke-width="1.5"/>
-
-      <!-- TIARA BASE -->
 
       <path
         d="M17 76 Q70 89 123 76 L119 91 Q70 105 21 91 Z"
@@ -388,8 +404,6 @@ button:hover {
         stroke="#FFF3CC"
         stroke-width="2"/>
 
-      <!-- CENTRAL GEM -->
-
       <path
         d="M70 57 L81 69 L70 83 L59 69 Z"
         fill="url(#purpleGem)"
@@ -402,8 +416,6 @@ button:hover {
         stroke-width="1.2"
         fill="none"/>
 
-      <!-- SIDE GEMS -->
-
       <circle cx="38" cy="52" r="5"
         fill="url(#purpleGem)" stroke="#A77C38"/>
 
@@ -412,8 +424,6 @@ button:hover {
 
       <circle cx="70" cy="9" r="5"
         fill="url(#purpleGem)" stroke="#A77C38"/>
-
-      <!-- GOLD DETAILS -->
 
       <circle cx="8" cy="30" r="2.5" fill="#FFF0BD"/>
       <circle cx="132" cy="30" r="2.5" fill="#FFF0BD"/>
@@ -444,9 +454,13 @@ button:hover {
     And no, you are not allowed to argue.
   </p>
 
-  <button onclick="startMission()">
+  <button id="startButton" onclick="startMission()">
     START MISSION ✧
   </button>
+
+  <p id="audioStatus" class="warning">
+    CLASSIFIED TRANSMISSION IN PROGRESS...
+  </p>
 
   <div class="footer">
     PROPERTY OF THE POOPY PRINCESS
@@ -561,14 +575,113 @@ button:hover {
 
 <script>
 
-/* MISSION TRANSITION */
+/* MISSION TRANSITION AND AUDIO */
 
-function startMission() {
-  document.getElementById("welcome").style.display = "none";
-  document.getElementById("nextScreen").style.display = "block";
+const music = document.getElementById("backgroundMusic");
+const voice = document.getElementById("voiceIntro");
 
-  window.scrollTo(0, 0);
+let missionStarted = false;
+let fadeTimer = null;
+
+async function startMission() {
+
+  if (missionStarted) return;
+
+  missionStarted = true;
+
+  const button = document.getElementById("startButton");
+  const status = document.getElementById("audioStatus");
+
+  button.disabled = true;
+  button.textContent = "TRANSMISSION STARTING...";
+  status.style.display = "block";
+
+  music.volume = 0;
+  voice.volume = 1;
+
+  music.currentTime = 0;
+  voice.currentTime = 0;
+
+  try {
+
+    // Start both tracks from the user's button tap
+    await music.play();
+    await voice.play();
+
+    button.textContent = "TRANSMISSION IN PROGRESS...";
+
+    // Gradually raise the background music to 18%
+    let volume = 0;
+
+    fadeTimer = setInterval(() => {
+
+      volume += 0.01;
+      music.volume = Math.min(volume, 0.18);
+
+      if (volume >= 0.18) {
+        clearInterval(fadeTimer);
+        fadeTimer = null;
+      }
+
+    }, 100);
+
+  } catch (error) {
+
+    music.pause();
+    voice.pause();
+
+    if (fadeTimer) {
+      clearInterval(fadeTimer);
+      fadeTimer = null;
+    }
+
+    missionStarted = false;
+    button.disabled = false;
+    button.textContent = "START MISSION ✧";
+
+    status.textContent =
+      "AUDIO COULD NOT START. PLEASE TAP START MISSION AGAIN.";
+
+    console.error("Audio playback error:", error);
+  }
 }
+
+
+/* VOICE RECORDING FINISHED */
+
+voice.addEventListener("ended", () => {
+
+  if (fadeTimer) {
+    clearInterval(fadeTimer);
+    fadeTimer = null;
+  }
+
+  // Fade out the music
+  let volume = music.volume;
+
+  fadeTimer = setInterval(() => {
+
+    volume -= 0.01;
+    music.volume = Math.max(volume, 0);
+
+    if (volume <= 0) {
+
+      clearInterval(fadeTimer);
+      fadeTimer = null;
+
+      music.pause();
+
+      // Reveal the welcome screen
+      document.getElementById("welcome").style.display = "none";
+      document.getElementById("nextScreen").style.display = "block";
+
+      window.scrollTo(0, 0);
+    }
+
+  }, 100);
+
+});
+
 
 /* FLOATING GOLD SPARKLES */
 
